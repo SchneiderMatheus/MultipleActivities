@@ -12,6 +12,11 @@ public class Program {
         set.add(new Product("Notebook", 1200.0));
         set.add(new Product("Tablet", 400.0));
         Product prod = new Product("Notebook", 1200.0);
-        System.out.println(set.contains(prod));
+        if (set.contains(prod)) {
+            System.out.println("Este produto está contido no seu conjunto");
+        } else{
+            System.out.println("Este roduto não faz parte do seu conjunto");
+        }
+        
     }
 }
