@@ -14,6 +14,6 @@ public class DemoTreeSet {
         for (Product p : set) {
             System.out.println(p);
         }
-        // quando usando treeset de um objeto, o objeto precisa implementar o comparable
+        // quando usando treeset de um objeto, o objeto precisa implementar o comparable, se nao ele nao sabe o que comparar
     }
 }
