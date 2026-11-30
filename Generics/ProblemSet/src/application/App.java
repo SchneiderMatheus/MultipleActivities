@@ -38,6 +38,6 @@ public class App {
         }
 
         sc.close();
-        ///home/mathe/estudos/MultipleActivities/Generics/in.txt.txt
+        //    /home/mathe/estudos/MultipleActivities/Generics/in.txt.txt
     }
 }
