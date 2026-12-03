@@ -15,7 +15,13 @@ public class App {
                 String [] fields = line.split(",");
                 String name = fields[0];
                 int numero= Integer.parseInt(fields[1]);
-                votos.put(name, numero);
+
+                if (votos.containsKey(name)) {
+                    int voteSoFar = votos.get(name);
+                    votos.put(name, voteSoFar+numero);
+                } else {
+                    votos.put(name, numero);
+                }
                 line = br.readLine();
                 
             }
