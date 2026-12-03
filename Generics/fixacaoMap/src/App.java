@@ -6,7 +6,7 @@ import java.util.TreeMap;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        String path = "/home/mathe/estudos/MultipleActivities/Generics/in.txt.txt";
+        String path = "/home/mathe/estudos/MultipleActivities/Generics/fixacaoMap/in.csv";
 
         try (BufferedReader br = new BufferedReader(new FileReader(path))) {
             Map<String,Integer> votos = new TreeMap<>();
@@ -17,11 +17,14 @@ public class App {
                 int numero= Integer.parseInt(fields[1]);
                 votos.put(name, numero);
 
+                
             }
 
             for (String key : votos.keySet()) {
                 System.out.println(key);
             }
+
+            System.out.println("Done");
 
             
         } catch (IOException e) {
