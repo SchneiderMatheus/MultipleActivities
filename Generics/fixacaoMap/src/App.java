@@ -16,12 +16,12 @@ public class App {
                 String name = fields[0];
                 int numero= Integer.parseInt(fields[1]);
                 votos.put(name, numero);
-
+                line = br.readLine();
                 
             }
 
             for (String key : votos.keySet()) {
-                System.out.println(key);
+                System.out.println(key+": "+votos.get(key));
             }
 
             System.out.println("Done");
