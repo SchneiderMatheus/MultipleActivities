@@ -1,7 +1,6 @@
 package application;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 
@@ -14,7 +13,7 @@ public class Program {
         list.add(new Product("Notebook", 1200.0));
         list.add(new Product("Tablet", 400.0));
     
-        Collections.sort(list);
+        list.sort(null);
         
         for (Product product : list) {
             System.out.println(product);
