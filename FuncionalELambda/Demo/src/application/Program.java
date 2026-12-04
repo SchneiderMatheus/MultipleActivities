@@ -1,22 +1,23 @@
 package application;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 
 import entities.Product;
 
 public class Program {
     public static void main(String[] args) {
-        Set<Product> set = new HashSet<>();
-        set.add(new Product("TV", 900.0));
-        set.add(new Product("Notebook", 1200.0));
-        set.add(new Product("Tablet", 400.0));
-        Product prod = new Product("Notebook", 1200.0);
-        if (set.contains(prod)) {
-            System.out.println("Este produto está contido no seu conjunto");
-        } else{
-            System.out.println("Este roduto não faz parte do seu conjunto");
-        }
+        List<Product> list = new ArrayList<>();
+        list.add(new Product("TV", 900.0));
+        list.add(new Product("Notebook", 1200.0));
+        list.add(new Product("Tablet", 400.0));
+    
+        Collections.sort(list);
         
+        for (Product product : list) {
+            System.out.println(product);
+        }
     }
 }
