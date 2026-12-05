@@ -14,17 +14,24 @@ public class Program {
         list.add(new Product("Notebook", 1200.0));
         list.add(new Product("Tablet", 400.0));
 
-        Comparator<Product> comp = new Comparator<Product>() { // classe anonima
+        Comparator<Product> comp = (p1, p2) -> { // funcao anonima.
+            return p1.getName().toUpperCase().compareTo(p2.getName().toUpperCase());
+        };
+
+        /*
+            Comparator<Product> comp = new Comparator<Product>() { // classe anonima
 
             @Override
             public int compare(Product p1, Product p2) {
-                return p1.getName().toUpperCase().compareTo(p2.getName().toUpperCase());;
+                return p1.getName().toUpperCase().compareTo(p2.getName().toUpperCase());
+                
             }
-            
+
         };
+        */
         list.sort(comp);
-        //list.sort(new MYComparator()); usando classe my comparator
-        
+        // list.sort(new MYComparator()); usando classe my comparator
+
         for (Product product : list) {
             System.out.println(product);
         }
