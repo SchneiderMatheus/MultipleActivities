@@ -14,9 +14,8 @@ public class Program {
         list.add(new Product("Notebook", 1200.0));
         list.add(new Product("Tablet", 400.0));
 
-        Comparator<Product> comp = (p1, p2) -> { // funcao anonima.
-            return p1.getName().toUpperCase().compareTo(p2.getName().toUpperCase());
-        };
+        //Comparator<Product> comp = (p1, p2) -> p1.getName().toUpperCase().compareTo(p2.getName().toUpperCase()); /* funcao anonima.*/
+        
 
         /*
             Comparator<Product> comp = new Comparator<Product>() { // classe anonima
@@ -29,7 +28,7 @@ public class Program {
 
         };
         */
-        list.sort(comp);
+        list.sort((p1, p2) -> p1.getName().toUpperCase().compareTo(p2.getName().toUpperCase())); //funcao lambda
         // list.sort(new MYComparator()); usando classe my comparator
 
         for (Product product : list) {
