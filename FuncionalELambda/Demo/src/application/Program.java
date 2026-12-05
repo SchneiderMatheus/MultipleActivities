@@ -3,7 +3,7 @@ package application;
 import java.util.ArrayList;
 import java.util.List;
 
-
+import entities.MYComparator;
 import entities.Product;
 
 public class Program {
@@ -13,7 +13,7 @@ public class Program {
         list.add(new Product("Notebook", 1200.0));
         list.add(new Product("Tablet", 400.0));
     
-        list.sort(null);
+        list.sort(new MYComparator());
         
         for (Product product : list) {
             System.out.println(product);
