@@ -1,10 +1,7 @@
 package application;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-
-import entities.MYComparator;
 import entities.Product;
 
 public class Program {
