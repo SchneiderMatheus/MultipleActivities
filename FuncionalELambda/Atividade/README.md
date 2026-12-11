@@ -1,0 +1,1 @@
+Você está criando o sistema de cadastro de um aplicativo. Para aumentar a segurança, você precisa validar se uma senha digitada pelo usuário atende a duas regras básicas, usando expressões lambda.
