@@ -15,9 +15,7 @@ public class App {
         list.add(new Product("Tablet", 350.50));
         list.add(new Product("HD Case", 80.90));
 
-        Function<Product, String> func = p -> p.getName().toUpperCase();
-
-        List<String> listNames =list.stream().map(func).collect(Collectors.toList()); //.map() applicada aquela funcao para todos elementos da lista
+        List<String> listNames =list.stream().map(p -> p.getName().toUpperCase()).collect(Collectors.toList()); //.map() applicada aquela funcao para todos elementos da lista
         System.out.println(listNames);
 
     }
