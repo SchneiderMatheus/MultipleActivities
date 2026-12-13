@@ -1,7 +1,6 @@
 package application;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import entities.Product;
@@ -16,7 +15,7 @@ public class App {
         list.add(new Product("HD Case", 80.90));
 
         List<String> listNames =list.stream().map(p -> p.getName().toUpperCase()).collect(Collectors.toList()); //.map() applicada aquela funcao para todos elementos da lista
-        System.out.println(listNames);
+        listNames.forEach(System.out::println);
 
     }
 }
