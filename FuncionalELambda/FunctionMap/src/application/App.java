@@ -1,10 +1,10 @@
 package application;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import entities.Product;
-import util.UpperCaseName;
 
 public class App {
     public static void main(String[] args) throws Exception {
@@ -15,7 +15,9 @@ public class App {
         list.add(new Product("Tablet", 350.50));
         list.add(new Product("HD Case", 80.90));
 
-        List<String> listNames =list.stream().map(Product::upperCase).collect(Collectors.toList()); //.map() applicada aquela funcao para todos elementos da lista
+        Function<Product, String> func = p -> p.getName().toUpperCase();
+
+        List<String> listNames =list.stream().map(func).collect(Collectors.toList()); //.map() applicada aquela funcao para todos elementos da lista
         System.out.println(listNames);
 
     }
