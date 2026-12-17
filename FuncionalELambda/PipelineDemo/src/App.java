@@ -1,5 +1,7 @@
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class App {
@@ -11,6 +13,14 @@ public class App {
         int sum = list.stream().reduce(0, (x,y) -> x + y);
 
         System.out.println("Sum = "+ sum);
+
+        List<Integer> newList = list.stream()
+                .filter(x -> x% 2 ==0)
+                .map(x -> x*10)
+                .collect(Collectors.toList());
+
+        System.out.println("Filtered and evens times 10: "+ Arrays.toString(newList.toArray())); //sout newList funcionaria pq e uma lista normal
+
 
     }
 }
