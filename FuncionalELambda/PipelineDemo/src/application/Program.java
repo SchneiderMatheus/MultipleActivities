@@ -22,7 +22,7 @@ public class Program {
                 list.add(new Product(fields[0], Double.parseDouble(fields[1])));
                 line = bf.readLine();
             }
-
+            System.out.println(list);
          } catch (Exception e) {
             System.out.println("Error: "+e);
          }
