@@ -1,6 +1,7 @@
 package application;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import entities.Product;
 
@@ -14,6 +15,7 @@ public class App {
                 new Product("Monitor", "Eletrônicos", 1200.00),
                 new Product("O Senhor dos Anéis", "Livros", 150.00));
         
-        
+        List<String> eletronicosMais500= produtos.stream().filter(x -> x.getCategoria().equals("Eletrônicos")).filter(x-> x.getPrice()>500.0).map(x-> x.getName()).collect(Collectors.toList());
+        System.out.println(eletronicosMais500);
     }
 }
