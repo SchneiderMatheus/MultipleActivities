@@ -1,6 +1,7 @@
 package application;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import entities.Product;
@@ -19,6 +20,8 @@ public class App {
         System.out.println(eletronicosMais500);
         Double livrosSum = produtos.stream().filter(x -> x.getCategoria().equals("Livros")).mapToDouble(x-> x.getPrice()).sum();
         System.out.println("Soma do preço dos livros: R$ "+livrosSum);
-
+        
+        Map<String, List<Product>> categorias = produtos.stream().collect(Collectors.groupingBy(x-> x.getCategoria()));
+        System.out.println(categorias);
     }
 }
