@@ -30,7 +30,10 @@ public class App {
         System.out.println("-------------------------------------------------------------------------------------------------------");
 
         String maisCaro = produtos.stream().max(Comparator.comparing(x-> x.getPrice())).map(x-> x.getName()).orElse("Nenhum Produto");
-        System.out.println(maisCaro);
+        System.out.println("o Produto mais caro é: "+maisCaro);
+        System.out.println("-------------------------------------------------------------------------------------------------------");
 
+        List<Product> desconto = produtos.stream().map(p-> new Product(p.getName(), p.getCategoria(), p.getPrice()*0.9)).toList();
+        System.out.println(desconto);
     }
 }
