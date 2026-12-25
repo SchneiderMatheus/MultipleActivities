@@ -36,5 +36,9 @@ public class Game {
     public void setRating(Double rating) {
         this.rating = rating;
     }
+    @Override
+    public String toString() {
+        return "Game [title=" + title + ", genre=" + genre + ", price=" + price + ", rating=" + rating + "]";
+    }
 
 }

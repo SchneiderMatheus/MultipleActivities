@@ -2,8 +2,10 @@ package application;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Function;
 
 import entities.Game;
+import util.Discount;
 
 public class App {
     public static void main(String[] args) throws Exception {
@@ -15,11 +17,22 @@ public class App {
                 new Game("God of War", "Action", 199.90, 9.7),
                 new Game("Starfield", "RPG", 299.00, 7.5),
                 new Game("Celeste", "Indie", 36.99, 9.4));
-        
-        List<String> indieGames = games.stream().filter(x->x.getGenre().equals("Indie")).filter(x-> x.getRating()>=9.5).map(x->x.getTitle()).toList();
+
+        List<String> indieGames = games.stream().filter(x -> x.getGenre().equals("Indie"))
+                .filter(x -> x.getRating() >= 9.5).map(x -> x.getTitle()).toList();
         System.out.println("Indie games with rating equal or higher than 9.5: ");
         indieGames.forEach(System.out::println);
         System.out.println("---------------------------------------------------------------------------------------");
-        
+        List<Game> rpgGames = games.stream().filter(x -> x.getGenre().equals("RPG")).map(new Discount()).toList();
+        rpgGames.forEach(System.out::println);
+
+        Function<Game, Game> applyDiscount = g -> new Game(g.getTitle(), g.getGenre(), g.getPrice() * 0.8,
+                g.getRating());
+
+        List<Game> rpgGames2 = games.stream()
+                .filter(x -> x.getGenre().equals("RPG"))
+                .map(applyDiscount)
+                .toList();
+        System.out.println(rpgGames2);
     }
 }
