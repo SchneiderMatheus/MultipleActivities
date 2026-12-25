@@ -16,6 +16,10 @@ public class App {
                 new Game("Starfield", "RPG", 299.00, 7.5),
                 new Game("Celeste", "Indie", 36.99, 9.4));
         
-                
+        List<String> indieGames = games.stream().filter(x->x.getGenre().equals("Indie")).filter(x-> x.getRating()>=9.5).map(x->x.getTitle()).toList();
+        System.out.println("Indie games with rating equal or higher than 9.5: ");
+        indieGames.forEach(System.out::println);
+        System.out.println("---------------------------------------------------------------------------------------");
+        
     }
 }
