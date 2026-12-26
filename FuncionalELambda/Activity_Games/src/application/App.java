@@ -35,6 +35,8 @@ public class App {
                 .toList();
         System.out.println(rpgGames2);
         System.out.println("---------------------------------------------------------------------------------------");
-        
+        double sum = games.stream().filter(x-> x.getPrice()>=100).mapToDouble(x->x.getPrice()).sum();
+        System.out.printf("The sum of the games is = %.2f, that is, those games with prices higher than 100",sum);
+        System.out.println();
     }
 }
