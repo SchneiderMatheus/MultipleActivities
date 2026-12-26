@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import entities.Game;
 import util.Discount;
+import util.Helper;
 
 public class App {
     public static void main(String[] args) throws Exception {
@@ -48,5 +49,9 @@ public class App {
         System.out.println("---------------------------------------------------------------------------------------");
         Map<String, List<Game>> genre = games.stream().collect(Collectors.groupingBy(Game::getGenre));
         System.out.println(genre);
+
+        System.out.println("---------------------------------------------------------------------------------------");
+        Helper.printFilteredGames(games, g->g.getPrice()<80);
+
     }
 }
