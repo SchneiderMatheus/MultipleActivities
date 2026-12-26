@@ -2,7 +2,9 @@ package application;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import entities.Game;
 import util.Discount;
@@ -42,5 +44,9 @@ public class App {
         System.out.println("---------------------------------------------------------------------------------------");
         String custoBeneficio = games.stream().filter(x-> x.getRating()>9).min((x,y)-> x.getPrice().compareTo(y.getPrice())).map(x->x.getTitle()).orElse("Not found");
         System.out.println("Cheapeast game for with good rating is: "+custoBeneficio);
+
+        System.out.println("---------------------------------------------------------------------------------------");
+        Map<String, List<Game>> genre = games.stream().collect(Collectors.groupingBy(Game::getGenre));
+        System.out.println(genre);
     }
 }
