@@ -34,5 +34,7 @@ public class App {
                 .map(applyDiscount)
                 .toList();
         System.out.println(rpgGames2);
+        System.out.println("---------------------------------------------------------------------------------------");
+        
     }
 }
