@@ -38,7 +38,7 @@ public class Game {
     }
     @Override
     public String toString() {
-        return "Game [title=" + title + ", genre=" + genre + ", price=" + price + ", rating=" + rating + "]";
+        return "title = " + title;
     }
 
 }
