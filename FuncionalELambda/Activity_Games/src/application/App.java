@@ -35,12 +35,12 @@ public class App {
                 .toList();
         System.out.println(rpgGames2);
         System.out.println("---------------------------------------------------------------------------------------");
-        double sum = games.stream().filter(x-> x.getPrice()>=100).mapToDouble(x->x.getPrice()).sum();
+        double sum = games.stream().filter(x-> x.getPrice()>100).mapToDouble(x->x.getPrice()).sum();
         System.out.printf("The sum of the games is = %.2f, that is, those games with prices higher than 100",sum);
         System.out.println();
 
         System.out.println("---------------------------------------------------------------------------------------");
-        String custoBeneficio = games.stream().filter(x-> x.getRating()>9).min((x,y)-> x.getPrice().compareTo(y.getPrice())).map(x->x.getTitle()).toString();
+        String custoBeneficio = games.stream().filter(x-> x.getRating()>9).min((x,y)-> x.getPrice().compareTo(y.getPrice())).map(x->x.getTitle()).orElse("Not found");
         System.out.println("Cheapeast game for with good rating is: "+custoBeneficio);
     }
 }
