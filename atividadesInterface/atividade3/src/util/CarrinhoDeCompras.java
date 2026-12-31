@@ -1,7 +1,7 @@
 package util;
 
 public class CarrinhoDeCompras {
-    public void finalizarCompra(MetodoPagamento metodo){
-        metodo.processarPagamento(0);
+    public void finalizarCompra(MetodoPagamento metodo,double x){
+        metodo.processarPagamento(x);
     }
 }

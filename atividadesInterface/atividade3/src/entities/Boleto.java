@@ -6,7 +6,7 @@ public class Boleto implements  MetodoPagamento{
 
     @Override
     public boolean processarPagamento(double valor) {
-        System.out.println(valor);
+        System.out.println("O valor no boleto fica: "+valor);
         return true;
     }
 
