@@ -6,8 +6,9 @@ public class Pix implements  MetodoPagamento{
 
     @Override
     public boolean processarPagamento(double valor) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'processarPagamento'");
+        valor -= valor*0.1;
+        System.out.println(valor);
+        return true;
     }
 
 }

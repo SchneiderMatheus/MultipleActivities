@@ -6,8 +6,8 @@ public class Boleto implements  MetodoPagamento{
 
     @Override
     public boolean processarPagamento(double valor) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'processarPagamento'");
+        System.out.println(valor);
+        return true;
     }
 
 }
